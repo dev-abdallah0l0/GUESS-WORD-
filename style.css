@@ -1,0 +1,99 @@
+* {
+    box-sizing:border-box ;
+}
+
+:root {
+    
+  /* ألوان الحالة الرئيسية */
+  --correct-green: #37A269;
+  --present-yellow: #ECA328;
+  --absent-grey: #4A6076;
+
+  /* ألوان الأزرار */
+  --check-word-btn: #EE6A62;
+  --hint-btn: #38C2CA;
+
+  /* ألوان الخلفية والنصوص */
+  --background-grey: #E8EAED;
+  --tile-outline: #C3CFD9;
+  --primary-text: #262729;
+}
+
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-grey);
+}
+
+h1{
+    text-align: center;
+    padding: 20px;
+    margin: 0 0 20px ;
+    background-color: whitesmoke;
+}
+
+.container{
+    text-align: center;
+    margin: 20px auto;
+    width: 1000px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+.game-area {
+    text-align: center;
+}
+.key-colors {
+    
+
+h2 {
+    font-size: 40px;
+}
+
+    .key-color{
+        padding: 15px;
+        margin: 20px;
+        display: flex;
+        text-align: center;
+        background-color: white;
+        width: 100%;
+    }
+    .color-true {
+        background-color:var(--correct-green) ;
+        width: 20px;
+        height: 20px;
+        margin: auto;
+          border-radius: 3px;
+    }
+
+    .color-false {
+        background-color:var(--present-yellow) ;
+        width: 20px;
+        height: 20px;
+        margin: auto;
+          border-radius: 3px;
+    }
+
+    .color-notfound {
+        background-color:var(--absent-grey) ;
+        width: 20px;
+        height: 20px;
+        margin: auto;
+          border-radius: 3px;
+    }
+    .text-content {
+        margin: 5px;
+        font-size: 25px;
+        font-weight: bold;
+    }
+}
+}
+
+footer {
+    position: fixed;
+    padding: 20px;
+    bottom: 0;
+    left: 0;
+    width:100% ;
+    background-color: antiquewhite;
+}
