@@ -1,99 +1,203 @@
 * {
-    box-sizing:border-box ;
+    box-sizing: border-box;
 }
 
 :root {
-    
-  /* ألوان الحالة الرئيسية */
-  --correct-green: #37A269;
-  --present-yellow: #ECA328;
-  --absent-grey: #4A6076;
-
-  /* ألوان الأزرار */
-  --check-word-btn: #EE6A62;
-  --hint-btn: #38C2CA;
-
-  /* ألوان الخلفية والنصوص */
-  --background-grey: #E8EAED;
-  --tile-outline: #C3CFD9;
-  --primary-text: #262729;
+    --correct-green: #37a269;
+    --present-yellow: #eca328;
+    --absent-grey: #4a6076;
+    --check-word-btn: #ee6a62;
+    --hint-btn: #38c2ca;
+    --background-grey: #e8eaed;
+    --tile-outline: #c3cfd9;
+    --primary-text: #262729;
 }
 
-body{
+body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
     background-color: var(--background-grey);
+    color: var(--primary-text);
 }
 
-h1{
+h1 {
     text-align: center;
     padding: 20px;
-    margin: 0 0 20px ;
+    margin: 0 0 20px;
     background-color: whitesmoke;
 }
 
-.container{
-    text-align: center;
-    margin: 20px auto;
-    width: 1000px;
+.container {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
+    gap: 40px;
+    width: min(1000px, calc(100% - 32px));
+    margin: 20px auto 100px;
+}
 
 .game-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.check {
+    flex: 1;
+    min-height: 50px;
+    border: 3px solid black;
+    border-radius: 15px;
+    background-color: var(--check-word-btn);
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.check:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.hints {
+    width: 110px;
+    min-height: 50px;
+    border: 1px solid black;
+    border-radius: 10px;
+    background-color: var(--hint-btn);
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.inputs > div {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.inputs span {
+    flex: 0 0 60px;
+    margin-right: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.inputs input {
+    width: 60px;
+    height: 60px;
+    min-width: 0;
+    margin: 0 5px;
+    border: none;
+    border-bottom: 3px solid var(--primary-text);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
     text-align: center;
-}
-.key-colors {
-    
-
-h2 {
     font-size: 40px;
+    caret-color: var(--hint-btn);
 }
 
-    .key-color{
-        padding: 15px;
-        margin: 20px;
-        display: flex;
-        text-align: center;
-        background-color: white;
-        width: 100%;
-    }
-    .color-true {
-        background-color:var(--correct-green) ;
-        width: 20px;
-        height: 20px;
-        margin: auto;
-          border-radius: 3px;
-    }
-
-    .color-false {
-        background-color:var(--present-yellow) ;
-        width: 20px;
-        height: 20px;
-        margin: auto;
-          border-radius: 3px;
-    }
-
-    .color-notfound {
-        background-color:var(--absent-grey) ;
-        width: 20px;
-        height: 20px;
-        margin: auto;
-          border-radius: 3px;
-    }
-    .text-content {
-        margin: 5px;
-        font-size: 25px;
-        font-weight: bold;
-    }
+.inputs input:disabled {
+    cursor: not-allowed;
 }
+
+/* These state classes are applied to guess inputs, not descendants of the Check button. */
+.inputs input.success {
+    background-color: var(--correct-green);
+    color: white;
+}
+
+.inputs input.truebutnotsuccess {
+    background-color: var(--present-yellow);
+    color: white;
+}
+
+.inputs input.false {
+    background-color: var(--absent-grey);
+    color: white;
+}
+
+.disabled-input {
+    opacity: 0.5;
+}
+
+.message {
+    min-height: 1.5em;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+.key-colors {
+    flex: 0 0 360px;
+}
+
+.key-colors h2 {
+    font-size: 32px;
+}
+
+.key-color {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: white;
+}
+
+.color-true,
+.color-false,
+.color-notfound {
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+}
+
+.color-true {
+    background-color: var(--correct-green);
+}
+
+.color-false {
+    background-color: var(--present-yellow);
+}
+
+.color-notfound {
+    background-color: var(--absent-grey);
+}
+
+.text-content {
+    font-size: 18px;
+    font-weight: bold;
 }
 
 footer {
     position: fixed;
-    padding: 20px;
     bottom: 0;
     left: 0;
-    width:100% ;
+    width: 100%;
+    padding: 20px;
     background-color: antiquewhite;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .key-colors {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .inputs input {
+        width: min(10vw, 60px);
+        height: min(10vw, 60px);
+        margin: 0 2px;
+        font-size: min(7vw, 40px);
+    }
 }

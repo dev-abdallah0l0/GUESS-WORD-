@@ -19,10 +19,11 @@
     <div class="game-area">
 <div class="inputs"></div>
 <div class="buttons">
-    <button class="check"> check word</button>
-    <button class="hints"><span></span> hints</button>
+    <button class="check" type="button">Check word</button>
+    <button class="hints" type="button"><span></span> Hints</button>
 </div>
-<div  class="message"></div>
+<!-- aria-live announces game feedback when JavaScript updates the message. -->
+<div class="message" aria-live="polite"></div>
     </div>
 
 
