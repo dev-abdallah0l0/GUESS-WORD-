@@ -28,12 +28,13 @@ const GuessWord = (() => {
     const candidates = [...new Set(words.filter(isWord))];
     if (candidates.length === 0) throw new RangeError('No valid answers');
     const available = candidates.length > 1 ? candidates.filter(word => word !== previous) : candidates;
-    return available[Math.floor(random() * available.length)];
+    const value = random();
+    const index = Number.isFinite(value) ? Math.max(0, Math.min(available.length - 1, Math.floor(value * available.length))) : 0;
+    return available[index];
   }
 
   function validateGuess(guess, dictionary) {
     if (!isWord(guess)) return 'Enter all six letters.';
-    if (!dictionary.has(guess)) return 'Not in word list.';
     return '';
   }
 
@@ -41,7 +42,7 @@ const GuessWord = (() => {
   const newRound = answer => ({ answer, draft: emptyDraft(), rows: [], hints: 2, outcome: 'playing' });
 
   function submitGuess(round, dictionary) {
-    if (round.outcome !== 'playing') return { round, error: '' };
+    if (round.outcome !== 'playing' || round.rows.length >= TRIES) return { round, error: '' };
     const guess = round.draft.join('');
     const error = validateGuess(guess, dictionary);
     if (error) return { round, error };
@@ -54,7 +55,9 @@ const GuessWord = (() => {
     const empty = round.draft.flatMap((letter, index) => letter ? [] : [index]);
     if (round.outcome !== 'playing' || round.hints <= 0 || empty.length === 0) return round;
     const draft = [...round.draft];
-    const index = empty[Math.floor(random() * empty.length)];
+    const value = random();
+    const choice = Number.isFinite(value) ? Math.max(0, Math.min(empty.length - 1, Math.floor(value * empty.length))) : 0;
+    const index = empty[choice];
     draft[index] = round.answer[index];
     return { ...round, draft, hints: round.hints - 1 };
   }

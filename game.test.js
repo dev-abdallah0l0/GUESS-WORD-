@@ -20,13 +20,20 @@ test('answers are six letters and do not repeat back to back', () => {
   assert.throws(() => game.pickWord(['FIVE']), /No valid answers/);
 });
 test('short and unknown guesses leave the original round untouched', () => {
-  for (const word of ['SHORT', 'QQQQQQ']) {
+  for (const word of ['SHORT']) {
     const round = draft(game.newRound('PLANET'), word);
     const result = game.submitGuess(round, dictionary);
     assert.ok(result.error);
     assert.equal(result.round, round);
     assert.equal(round.rows.length, 0);
   }
+});
+test('a complete unknown six-letter guess is scored', () => {
+  const round = draft(game.newRound('PLANET'), 'GUWGUF');
+  const result = game.submitGuess(round, new Set());
+  assert.equal(result.error, '');
+  assert.equal(result.round.rows.length, 1);
+  assert.deepEqual(result.round.rows[0].marks, ['absent','absent','absent','absent','absent','absent']);
 });
 test('hints reveal an empty tile, never spend on a full row, and stop at zero', () => {
   const round = game.newRound('PLANET');
@@ -52,6 +59,14 @@ test('a sixth incorrect guess ends the round', () => {
   for (let i = 0; i < 6; i++) round = game.submitGuess(draft(round, 'ORANGE'), dictionary).round;
   assert.equal(round.outcome, 'lost');
   assert.equal(round.rows.length, 6);
+});
+test('a stale playing round cannot accept more than six guesses', () => {
+  let round = game.newRound('PLANET');
+  for (let i = 0; i < 6; i++) round = game.submitGuess(draft(round, 'ORANGE'), dictionary).round;
+  const stale = { ...round, outcome: 'playing', draft: [...'PLANET'] };
+  const result = game.submitGuess(stale, dictionary);
+  assert.equal(result.round, stale);
+  assert.equal(result.error, '');
 });
 test('stats count wins by guess and reset only the current streak on loss', () => {
   let stats = game.recordResult(game.emptyStats(), true, 2);

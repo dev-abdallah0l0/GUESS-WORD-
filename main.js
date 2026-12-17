@@ -201,6 +201,9 @@
     const { round: next, error } = submitGuess(round, dictionary);
     if (error) {
       message(error, 'error');
+      board.classList.remove('shake');
+      void board.offsetWidth;
+      board.classList.add('shake');
       const empty = round.draft.indexOf('');
       focusCell(empty < 0 ? 0 : empty);
       return;

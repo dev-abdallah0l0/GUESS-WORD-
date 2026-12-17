@@ -1,3 +1,5 @@
+
+
 # Guess Word
 
 A six-letter word game by Abdallah. Find the hidden English word in six tries, then start another round without reloading.
@@ -8,7 +10,7 @@ A six-letter word game by Abdallah. Find the hidden English word in six tries, t
 
 ## How to play
 
-- Type, paste, or tap the on-screen keyboard, then check your guess. An unrecognized word doesn't cost a try.
+- Type, paste, or tap the on-screen keyboard, then check your guess. Complete six-letter guesses are scored even if they are outside the answer list.
 - **✓** means the letter is in the correct spot, **~** means it belongs elsewhere, and **×** means there is no match left for that letter. Repeated letters are scored only as often as they appear in the answer.
 - You have two hints per round. A hint fills an empty tile in the current guess.
 - Copy a spoiler-free grid after the round. Wins, streaks, and guess distribution are stored in your browser.
