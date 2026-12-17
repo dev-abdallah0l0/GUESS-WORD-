@@ -1,63 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141e">
+  <meta name="description" content="Guess the six-letter word in six tries. Two hints, unlimited rounds, and no sign-up.">
+  <title>Guess Word | Six-letter word game</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="game.js?v=2" defer></script>
+  <script src="words.js?v=2" defer></script>
+  <script src="main.js?v=2" defer></script>
 </head>
 <body>
-<h1></h1>
-
-<!-- all cotent the game -->
-
-
-<div class="container">
-
-    <!-- left cotent text -->
-
-    <div class="game-area">
-<div class="inputs"></div>
-<div class="buttons">
-    <button class="check" type="button">Check word</button>
-    <button class="hints" type="button"><span></span> Hints</button>
-</div>
-<!-- aria-live announces game feedback when JavaScript updates the message. -->
-<div class="message" aria-live="polite"></div>
-    </div>
-
-
- <!-- right cotent text -->
-
-<div class="key-colors">
-<h2> key colors</h2>
-
-<div class="key-color">
-    <div class="color-true"></div>
-    <div class="text-content"> letter is right and in place</div>
-</div>
-
-<div class="key-color">
-    <div class="color-false"></div>
-    <div class="text-content">letter is right but not in place</div>
-</div>
-
-    <div class="key-color">
-    <div class="color-notfound"></div>
-    <div class="text-content"> letter is wrong and not exists in word </div>
-</div>
-
-</div>
-
-</div>
-
-<footer></footer>
-
-
-
-
-
-
-    <script src="main.js"></script>
+  <header class="hero">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">G</span> THE WORD GAME</div>
+    <h1>Guess <span>Word.</span></h1>
+    <p>Six letters. Six tries. Find the hidden word.</p>
+  </header>
+  <noscript><p class="noscript">Turn on JavaScript to play Guess Word.</p></noscript>
+  <main class="layout" hidden>
+    <section class="panel play-panel" aria-labelledby="board-heading">
+      <div class="panel-head"><h2 id="board-heading">The board</h2><span id="attempt" class="badge"></span></div>
+      <ol id="board" class="board" aria-label="Guess rows"></ol>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <div id="keyboard" class="keyboard" role="group" aria-label="On-screen keyboard"></div>
+      <div class="actions">
+        <button id="hint" class="button secondary" type="button">Use hint <span id="hint-count"></span></button>
+        <button id="check" class="button primary" type="button">Check guess <span aria-hidden="true">↵</span></button>
+        <button id="share" class="button secondary" type="button" hidden>Copy result</button>
+        <button id="again" class="button primary" type="button" hidden>Play again <span aria-hidden="true">↻</span></button>
+      </div>
+      <textarea id="share-text" rows="5" readonly aria-label="Shareable result" hidden></textarea>
+    </section>
+    <aside class="sidebar" aria-label="Instructions and stats">
+      <section class="panel guide">
+        <div class="eyebrow">01 / THE RULES</div>
+        <h2>Read your tiles</h2>
+        <p>Type, paste, or tap the keyboard to enter an English word. You can reveal up to two letters per round.</p>
+        <ul class="legend">
+          <li><span class="sample" data-state="correct" aria-hidden="true">✓</span><div><strong>Correct spot</strong><small>The letter is right where it belongs.</small></div></li>
+          <li><span class="sample" data-state="present" aria-hidden="true">~</span><div><strong>Wrong spot</strong><small>The letter belongs somewhere else.</small></div></li>
+          <li><span class="sample" data-state="absent" aria-hidden="true">×</span><div><strong>Not in the word</strong><small>No match left for this letter.</small></div></li>
+        </ul>
+      </section>
+      <section class="panel stats">
+        <div class="eyebrow">02 / YOUR RECORD</div>
+        <h2>Round stats</h2>
+        <dl class="stats-grid">
+          <div><dt>Played</dt><dd id="played">0</dd></div><div><dt>Win rate</dt><dd id="win-rate">0%</dd></div>
+          <div><dt>Streak</dt><dd id="streak">0</dd></div><div><dt>Best streak</dt><dd id="best">0</dd></div>
+        </dl>
+        <details id="distribution"><summary>Guess distribution</summary><ol id="bars" class="bars" aria-label="Wins by number of guesses"></ol></details>
+        <p class="fine-print">Stats stay in this browser.</p>
+      </section>
+    </aside>
+  </main>
+  <footer>GUESS WORD <span aria-hidden="true">/</span> A game by Abdallah</footer>
 </body>
 </html>

@@ -1,0 +1,6 @@
+{
+  "name": "guess-word",
+  "private": true,
+  "scripts": { "test": "node --test game.test.js" },
+  "engines": { "node": ">=20" }
+}
